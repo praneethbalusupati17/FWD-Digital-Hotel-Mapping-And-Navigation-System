@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traveloop - Explore the Soul of South India</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary: #FF6B35;
+            --secondary: #00A896;
+            --accent: #F4A261;
+            --dark: #264653;
+            --light: #F8F9FA;
+            --text: #333333;
+            --text-light: #666666;
+            --white: #FFFFFF;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --border-radius: 12px;
+        }
+
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--light);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        h1 {
+            font-size: 2.8rem;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+        }
+
+        h3 {
+            font-size: 1.8rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        section {
+            padding: 5rem 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-center h2:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: var(--primary);
+            color: var(--white);
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background-color: #008b7d;
+        }
+
+        .section-title {
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--dark);
+        }
+
+        .logo i {
+            color: var(--primary);
+            margin-right: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://www.tourism.telangana.gov.in/storage/app/media/golconda-fort-hyderabad.jpeg') center/cover no-repeat;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            color: var(--white);
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        /* Featured Places */
+        .places-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* Event Categories */
+        .event-categories {
+            background-color: #f8f9fa;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .category-card {
+            background-color: var(--white);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .category-card:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .category-card:hover h3,
+        .category-card:hover p {
+            color: var(--white);
+        }
+
+        .category-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .category-card:hover i {
+            color: var(--white);
+        }
+
+        /* Women Safety Section */
+        .women-safety {
+            background: linear-gradient(rgba(255, 107, 53, 0.1), rgba(0, 168, 150, 0.1));
+        }
+
+        .safety-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .safety-card {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            border-radius: var(--border-radius);
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+        }
+
+        .safety-icon {
+            width: 80px;
+            height: 80px;
+            background-color: rgba(255, 107, 53, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .safety-icon i {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        /* Booking Form */
+        .booking-form {
+            background-color: var(--white);
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        /* Offers Section */
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .offer-card {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            height: 250px;
+        }
+
+        .offer-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .offer-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: var(--white);
+            padding: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: var(--white);
+            padding: 4rem 1rem 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-logo i {
+            color: var(--primary);
+            margin-right: 10px;
+        }
+
+        .footer-links h3 {
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Page Sections */
+        .page-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://source.unsplash.com/featured/?hyderabad,heritage') center/cover no-repeat;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            margin-top: 80px;
+        }
+
+        .page-header h1 {
+            color: var(--white);
+            font-size: 3rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .close-modal {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        /* Location Request */
+        .location-request {
+            background-color: var(--secondary);
+            color: var(--white);
+            padding: 1rem;
+            text-align: center;
+            display: none;
+        }
+
+        .location-request button {
+            background-color: var(--white);
+            color: var(--secondary);
+            margin-left: 1rem;
+        }
+
+        /* Auth Buttons */
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-left: 1rem;
+        }
+
+        #loginBtn {
+            background: var(--secondary);
+            color: var(--white);
+            padding: 8px 26px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 30px;
+            border: none;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        #loginBtn:hover {
+            background: #008b7d;
+            transform: translateY(-2px);
+        }
+
+        #registerBtn {
+            background: var(--primary);
+            color: var(--white);
+            padding: 8px 26px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 30px;
+            border: none;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        #registerBtn:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .auth-buttons {
+            margin-left: auto;
+            display: flex;
+            gap: 1rem;
+        }
+
+        #loginBtn, #registerBtn {
+            padding: 8px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            box-shadow: var(--shadow);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 4rem 1rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                flex-direction: column;
+                background-color: var(--white);
+                width: 100%;
+                padding: 2rem;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+                transition: var(--transition);
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .places-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .booking-form {
+                padding: 1.5rem;
+            }
+            
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+        }
+
+        /* DSA Custom Styles */
+        .stack-item {
+            background: linear-gradient(145deg, #f093fb, #f5576c);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.3);
+            animation: slideUp 0.3s ease;
+            display: inline-block;
+            border: 2px solid white;
+        }
+
+        .queue-item {
+            background: linear-gradient(145deg, #4facfe, #00f2fe);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.3);
+            animation: slideIn 0.3s ease;
+            display: inline-block;
+            border: 2px solid white;
+            min-width: 100px;
+            text-align: center;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        [onclick]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            cursor: pointer;
+        }
+
+        #queueContainer::-webkit-scrollbar {
+            height: 5px;
+        }
+
+        #queueContainer::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        #queueContainer::-webkit-scrollbar-thumb {
+            background: #4facfe;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Location Request Banner -->
+    <div class="location-request" id="locationRequest">
+        <div class="container">
+            <p>Allow location access to see personalized recommendations based on your district in Telangana.</p>
+            <button class="btn" id="allowLocation">Allow Location</button>
+            <button class="btn btn-secondary" id="dismissLocation">Dismiss</button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <a href="#home" class="logo"><i class="fas fa-mountain"></i> Telangana Tourism</a>
+
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#tours">Tours</a></li>
+                    <li><a href="#events">Events</a></li>
+                    <li><a href="#booking">Booking</a></li>
+                    <li><a href="#offers">Offers</a></li>
+                    <li><a href="#restaurants">Restaurants</a></li>
+                    <li><a href="#women">Women Special</a></li>
+                    <li><a href="#dsa">DSA Demo</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="auth-buttons">
+                <button class="btn btn-secondary" id="loginBtn">Login</button>
+                <button class="btn" id="registerBtn">Register</button>
+                <button class="btn btn-secondary" id="logoutBtn" style="display:none;">Logout</button>
+            </div>
+
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Discover the Soul of South India</h1>
+                <p>Explore the rich cultural heritage, majestic monuments, and breathtaking landscapes of Telangana. From historic forts to serene lakes, experience the true essence of this vibrant state.</p>
+                <a href="#tours" class="btn">Explore Tours</a>
+                <a href="#booking" class="btn btn-secondary">Book Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Places -->
+    <section id="tours">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2>Top Tourist Destinations</h2>
+                <p>Explore the most popular attractions across Telangana</p>
+            </div>
+            <div class="places-grid" id="placesContainer">
+                <!-- Places will be loaded dynamically with JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Event Categories -->
+    <section class="event-categories" id="events">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2>Events & Festivals</h2>
+                <p>Experience the vibrant culture of Telangana through its festivals and events</p>
+            </div>
+            <div class="category-grid">
+                <div class="category-card">
+                    <i class="fas fa-theater-masks"></i>
+                    <h3>Cultural Shows</h3>
+                    <p>Traditional dance, music, and drama performances</p>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-temple"></i>
+                    <h3>Temple Events</h3>
+                    <p>Religious festivals and celebrations at historic temples</p>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-utensils"></i>
+                    <h3>Food Festivals</h3>
+                    <p>Experience the rich culinary heritage of Telangana</p>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-hiking"></i>
+                    <h3>Adventure Events</h3>
+                    <p>Trekking, cycling, and outdoor adventure activities</p>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-gem"></i>
+                    <h3>Handicraft Exhibitions</h3>
+                    <p>Showcasing traditional crafts and artwork</p>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-music"></i>
+                    <h3>Music Concerts</h3>
+                    <p>Traditional and contemporary music performances</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Women Safety Section -->
+    <section class="women-safety" id="women">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2>Women Safety & Special Tours</h2>
+                <p>Ensuring safe and memorable experiences for women travelers</p>
+            </div>
+            <div class="safety-grid">
+                <div class="safety-card">
+                    <div class="safety-icon">
+                        <i class="fas fa-female"></i>
+                    </div>
+                    <h3>Women-Only Tours</h3>
+                    <p>Specially curated tours with female guides and women-only groups</p>
+                </div>
+                <div class="safety-card">
+                    <div class="safety-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Safe Accommodation</h3>
+                    <p>Verified women-safe hotels and lodges with 24/7 security</p>
+                </div>
+                <div class="safety-card">
+                    <div class="safety-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h3>24/7 Emergency Support</h3>
+                    <p>Dedicated helpline for women travelers across Telangana</p>
+                </div>
+            </div>
+            <div class="text-center" style="margin-top: 3rem;">
+                <a href="#booking" class="btn btn-secondary" id="womenBookingBtn">Book Women Special Tour (30% Discount)</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2>Book Your Experience</h2>
+                <p>Plan your perfect trip to Telangana with our easy booking system</p>
+            </div>
+            <div class="booking-form">
+                <form id="bookingForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tourType">Select Tour Type</label>
+                            <select id="tourType" class="form-control" required>
+                                <option value="">Choose a tour</option>
+                                <option value="heritage">Heritage & Cultural Tour</option>
+                                <option value="adventure">Adventure & Trekking</option>
+                                <option value="temple">Temple Tour</option>
+                                <option value="weekend">Weekend Gateway</option>
+                                <option value="women">Women Special Tour</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="destination">Destination</label>
+                            <select id="destination" class="form-control" required>
+                                <option value="">Select destination</option>
+                                <option value="hyderabad">Hyderabad</option>
+                                <option value="warangal">Warangal</option>
+                                <option value="nagarkurnool">Nagarkurnool</option>
+                                <option value="nalgonda">Nalgonda</option>
+                                <option value="karimnagar">Karimnagar</option>
+                                <option value="khammam">Khammam</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="date">Travel Date</label>
+                            <input type="date" id="date" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="participants">Number of Participants</label>
+                            <input type="number" id="participants" class="form-control" min="1" max="20" value="1" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Gender</label>
+                            <div style="display: flex; gap: 1rem; margin-top: 0.5rem;">
+                                <label style="display: flex; align-items: center; cursor: pointer;">
+                                    <input type="radio" name="gender" value="male" checked style="margin-right: 0.5rem;">
+                                    Male
+                                </label>
+                                <label style="display: flex; align-items: center; cursor: pointer;">
+                                    <input type="radio" name="gender" value="female" style="margin-right: 0.5rem;">
+                                    Female
+                                </label>
+                                <label style="display: flex; align-items: center; cursor: pointer;">
+                                    <input type="radio" name="gender" value="other" style="margin-right: 0.5rem;">
+                                    Other
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="price">Price per person</label>
+                            <input type="text" id="price" class="form-control" value="₹ 2,500" readonly>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <div id="discountInfo" style="background-color: #f0f8ff; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; display: none;">
+                            <p style="color: var(--secondary); margin: 0; font-weight: 500;"><i class="fas fa-tag"></i> Discount Applied: <span id="discountAmount">20%</span> off for <span id="discountGender">male</span> travelers</p>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="totalPrice">Total Price</label>
+                        <input type="text" id="totalPrice" class="form-control" value="₹ 2,500" readonly style="font-size: 1.5rem; font-weight: bold; color: var(--primary);">
+                    </div>
+                    
+                    <button type="submit" class="btn" style="width: 100%; padding: 15px; font-size: 1.1rem;">Proceed to Book</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offers Section -->
+    <section class="event-categories" id="offers">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2>Special Offers & Discounts</h2>
+                <p>Avail exclusive discounts on tours and activities</p>
+            </div>
+            <div class="offers-grid">
+                <div class="offer-card">
+                    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/750dcb0c-3d3e-4881-972f-da4c2412d671.png" alt="Telangana Tourism Offer">
+                    <div class="offer-overlay"></div>
+                </div>
+                <div class="offer-card">
+                    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/d86e0e89-8159-4137-9af3-b7e8232a9674.png" alt="Family Tour Offer">
+                    <div class="offer-overlay"></div>
+                </div>
+                <div class="offer-card">
+                    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/af3cf3ea-d68d-4ec0-96d9-efc20bb37048.png" alt="Weekend Special Offer">
+                    <div class="offer-overlay"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Restaurants Preview -->
+    <section id="restaurants">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2>Local Cuisine & Restaurants</h2>
+                <p>Discover authentic Telangana cuisine and dining experiences</p>
+            </div>
+            <div class="places-grid" id="restaurantsContainer">
+                <!-- Restaurants will be loaded dynamically with JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- PROFESSIONAL DSA SECTION -->
+    <section id="dsa" style="background: linear-gradient(145deg, #0B2027 0%, #1A3A47 100%); padding: 60px 0;">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2 style="color: white;">⚡ Tourist Places</h2>
+                <p style="color: rgba(255,255,255,0.8);">Interactive  of how tourism systems</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; margin-top: 40px;">
+                
+                <!-- HASHING CARD -->
+                <div style="background: white; border-radius: 24px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.3);">
+                    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 20px;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div style="width: 50px; height: 50px; background: rgba(255,255,255,0.2); border-radius: 16px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-search" style="font-size: 24px; color: white;"></i>
+                            </div>
+                            <div>
+                                <h3 style="color: white; margin: 0; font-size: 1.5rem;">Tourist Search</h3>
+                                <span style="background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 20px; color: white; font-size: 12px;">Hash Table • O(1) Lookup</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="padding: 25px;">
+                        <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                            <input type="text" id="placeInput" placeholder="Enter place name..." style="flex: 1; padding: 14px 18px; border: 2px solid #e0e0e0; border-radius: 14px; font-size: 15px; transition: all 0.3s; outline: none;" onfocus="this.style.borderColor='#667eea'">
+                            <button onclick="searchPlace()" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; color: white; width: 55px; border-radius: 14px; cursor: pointer; transition: all 0.3s; font-size: 20px;"><i class="fas fa-search"></i></button>
+                        </div>
+                        
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;">
+                            <button onclick="quickSearch('charminar')" style="background: #f0f0f0; border: none; padding: 8px 16px; border-radius: 30px; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 5px;"><span style="color: #667eea;">🏛️</span> Charminar</button>
+                            <button onclick="quickSearch('golconda')" style="background: #f0f0f0; border: none; padding: 8px 16px; border-radius: 30px; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 5px;"><span style="color: #667eea;">🏰</span> Golconda</button>
+                            <button onclick="quickSearch('ramappa')" style="background: #f0f0f0; border: none; padding: 8px 16px; border-radius: 30px; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 5px;"><span style="color: #667eea;">🛕</span> Ramappa</button>
+                        </div>
+                        
+                        <div id="searchResult" style="background: #f8f9ff; border-radius: 16px; padding: 20px; margin-bottom: 20px; min-height: 80px; border: 1px solid #eaeef5;">
+                            <p style="margin: 0; color: #6c757d; display: flex; align-items: center; gap: 8px;"><i class="fas fa-info-circle" style="color: #667eea;"></i> Search results will appear here</p>
+                        </div>
+                        
+                        <div style="background: #1a2639; border-radius: 16px; padding: 15px;">
+                            <p style="color: white; margin: 0 0 12px 0; font-size: 13px; display: flex; align-items: center; gap: 5px;"><i class="fas fa-code"></i> Hash Table Visualization</p>
+                            <div style="display: grid; gap: 8px;">
+                                <div style="background: #2a3649; padding: 10px; border-radius: 10px; display: flex; align-items: center; justify-content: space-between;">
+                                    <span style="color: #9aa5b8;">"charminar"</span>
+                                    <span style="color: #00ff9d;">→ 🏛️ Charminar</span>
+                                </div>
+                                <div style="background: #2a3649; padding: 10px; border-radius: 10px; display: flex; align-items: center; justify-content: space-between;">
+                                    <span style="color: #9aa5b8;">"golconda"</span>
+                                    <span style="color: #00ff9d;">→ 🏰 Golconda</span>
+                                </div>
+                                <div style="background: #2a3649; padding: 10px; border-radius: 10px; display: flex; align-items: center; justify-content: space-between;">
+                                    <span style="color: #9aa5b8;">"ramappa"</span>
+                                    <span style="color: #00ff9d;">→ 🛕 Ramappa</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STACK CARD -->
+                <div style="background: white; border-radius: 24px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.3);">
+                    <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); padding: 20px;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div style="width: 50px; height: 50px; background: rgba(255,255,255,0.2); border-radius: 16px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-layer-group" style="font-size: 24px; color: white;"></i>
+                            </div>
+                            <div>
+                                <h3 style="color: white; margin: 0; font-size: 1.5rem;">Visited Places</h3>
+                                <span style="background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 20px; color: white; font-size: 12px;">Stack • LIFO</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="padding: 25px;">
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px;">
+                            <button onclick="visitPlace('Charminar')" style="background: linear-gradient(145deg, #f093fb, #f5576c); border: none; color: white; padding: 12px 5px; border-radius: 12px; font-size: 13px; cursor: pointer;"><i class="fas fa-plus-circle"></i> Charminar</button>
+                            <button onclick="visitPlace('Golconda')" style="background: linear-gradient(145deg, #f093fb, #f5576c); border: none; color: white; padding: 12px 5px; border-radius: 12px; font-size: 13px; cursor: pointer;"><i class="fas fa-plus-circle"></i> Golconda</button>
+                            <button onclick="visitPlace('Ramappa')" style="background: linear-gradient(145deg, #f093fb, #f5576c); border: none; color: white; padding: 12px 5px; border-radius: 12px; font-size: 13px; cursor: pointer;"><i class="fas fa-plus-circle"></i> Ramappa</button>
+                        </div>
+                        
+                        <div style="background: #f8f9ff; border-radius: 16px; padding: 20px; margin-bottom: 20px; min-height: 180px; border: 1px solid #eaeef5;">
+                            <div style="display: flex; flex-direction: column-reverse; align-items: center; gap: 8px;" id="stackContainer">
+                                <div style="color: #6c757d; text-align: center; padding: 20px;">
+                                    <i class="fas fa-box-open" style="font-size: 30px; color: #dee2e6; margin-bottom: 10px;"></i>
+                                    <p>Stack is empty</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                            <button onclick="goBack()" id="goBackBtn" disabled style="background: #6c757d; border: none; color: white; padding: 14px; border-radius: 14px; cursor: pointer; font-weight: 600; opacity: 0.5;"><i class="fas fa-undo-alt"></i> Go Back</button>
+                            <button onclick="clearStack()" style="background: #dc3545; border: none; color: white; padding: 14px; border-radius: 14px; cursor: pointer; font-weight: 600;"><i class="fas fa-trash"></i> Clear</button>
+                        </div>
+                        
+                        <p style="margin-top: 12px; font-size: 13px; color: #6c757d; text-align: center;" id="stackStatus">Stack is empty</p>
+                    </div>
+                </div>
+
+                <!-- QUEUE CARD -->
+                <div style="background: white; border-radius: 24px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.3);">
+                    <div style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); padding: 20px;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div style="width: 50px; height: 50px; background: rgba(255,255,255,0.2); border-radius: 16px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-users" style="font-size: 24px; color: white;"></i>
+                            </div>
+                            <div>
+                                <h3 style="color: white; margin: 0; font-size: 1.5rem;">Booking Queue</h3>
+                                <span style="background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 20px; color: white; font-size: 12px;">Queue • FIFO</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="padding: 25px;">
+                        <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                            <input type="text" id="customerName" placeholder="Enter customer name..." style="flex: 1; padding: 14px 18px; border: 2px solid #e0e0e0; border-radius: 14px; font-size: 15px; outline: none;" onfocus="this.style.borderColor='#4facfe'">
+                            <button onclick="addToQueue()" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); border: none; color: white; width: 55px; border-radius: 14px; cursor: pointer; font-size: 20px;"><i class="fas fa-user-plus"></i></button>
+                        </div>
+                        
+                        <div style="background: #f8f9ff; border-radius: 16px; padding: 20px; margin-bottom: 20px; min-height: 100px; border: 1px solid #eaeef5; overflow-x: auto;">
+                            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;" id="queueContainer">
+                                <div style="color: #6c757d; text-align: center; padding: 10px; width: 100%;">
+                                    <i class="fas fa-users-slash" style="font-size: 30px; color: #dee2e6; margin-bottom: 10px;"></i>
+                                    <p>Queue is empty</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px;">
+                            <button onclick="serveCustomer()" id="serveBtn" disabled style="background: #28a745; border: none; color: white; padding: 14px; border-radius: 14px; cursor: pointer; font-weight: 600; opacity: 0.5;"><i class="fas fa-user-check"></i> Serve Next</button>
+                            <button onclick="clearQueue()" style="background: #dc3545; border: none; color: white; padding: 14px; border-radius: 14px; cursor: pointer; font-weight: 600;"><i class="fas fa-trash"></i> Clear</button>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; background: #f8f9ff; padding: 12px; border-radius: 12px;">
+                            <span style="font-size: 14px; color: #495057;"><i class="fas fa-users" style="color: #4facfe;"></i> In queue: <strong id="queueCount">0</strong></span>
+                            <span style="font-size: 14px; color: #495057;"><i class="fas fa-clock" style="color: #4facfe;"></i> Next: <strong id="nextCustomer">None</strong></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+           
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo"><i class="fas fa-mountain"></i> Telangana Tourism</div>
+                    <p>Experience the rich heritage, culture, and natural beauty of Telangana with our curated tourism packages.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#tours">Tours</a></li>
+                        <li><a href="#events">Events</a></li>
+                        <li><a href="#booking">Booking</a></li>
+                        <li><a href="#women">Women Special</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Tourism House, Hyderabad, Telangana</li>
+                        <li><i class="fas fa-phone"></i> +91 40 1234 5678</li>
+                        <li><i class="fas fa-envelope"></i> info@telanganatourism.com</li>
+                        <li><i class="fas fa-phone-alt"></i> Women Helpline: 1091 / 181</li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Popular Destinations</h3>
+                    <ul>
+                        <li><a href="#">Charminar, Hyderabad</a></li>
+                        <li><a href="#">Warangal Fort</a></li>
+                        <li><a href="#">Nagarkurnool Caves</a></li>
+                        <li><a href="#">Bhadrachalam Temple</a></li>
+                        <li><a href="#">Nagarjuna Sagar Dam</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Telangana Tourism. All rights reserved. | Designed for showcasing Telangana tourism</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Booking Confirmation</h3>
+                <span class="close-modal" id="closeModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="bookingSummary"></div>
+                <button class="btn" id="confirmBooking" style="width: 100%; margin-top: 1.5rem;">Confirm Booking</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data for Telangana tourism places
+        const tourismPlaces = [
+            {
+                id: 1,
+                name: "Charminar",
+                district: "Hyderabad",
+                description: "Iconic 16th-century mosque with 4 grand arches, a symbol of Hyderabad.",
+                image: "https://tse2.mm.bing.net/th/id/OIP.kqCsWacTLy5ZzEI29jkn5wHaF_?pid=Api&P=0&h=180",
+                price: 2500
+            },
+            {
+                id: 2,
+                name: "Golconda Fort",
+                district: "Hyderabad",
+                description: "Majestic fort known for its acoustic architecture and diamond mines.",
+                image: "http://www.liveenhanced.com/wp-content/uploads/2018/01/1.Golconda-Fort-Images.jpg",
+                price: 2000
+            },
+            {
+                id: 3,
+                name: "Warangal Fort",
+                district: "Warangal",
+                description: "13th-century Kakatiya dynasty fort with impressive stone gateways.",
+                image: "https://www.gosahin.com/go/p/e/1528637280_Warangal-Fort1.jpg",
+                price: 1800
+            },
+            {
+                id: 4,
+                name: "Bhadrachalam Temple",
+                district: "Bhadradri Kothagudem",
+                description: "Sacred temple dedicated to Lord Rama on the banks of Godavari.",
+                image: "http://1.bp.blogspot.com/-drAe6tbXiwk/UCJqXv0aSEI/AAAAAAAAHPM/NYxshLoCUok/s1600/bhadrachalam-sree-rama-temple-andhrapradesh.jpg",
+                price: 2200
+            },
+            {
+                id: 5,
+                name: "Nagarjuna Sagar Dam",
+                district: "Nalgonda",
+                description: "One of the largest masonry dams in the world on Krishna River.",
+                image: "https://tse1.mm.bing.net/th/id/OIP.C2QZOSF7DK9QOEn30I-MiQHaEJ?pid=Api&P=0&h=180",
+                price: 1900
+            },
+            {
+                id: 6,
+                name: "Kuntala Waterfalls",
+                district: "Adilabad",
+                description: "Highest waterfall in Telangana, surrounded by dense forests.",
+                image: "https://tse1.mm.bing.net/th/id/OIP.HAFKvwAm61k1Y33NzP1gkQHaEK?pid=Api&P=0&h=180",
+                price: 2100
+            },
+            {
+                id: 7,
+                name: "Ramappa Temple",
+                district: "Mulugu",
+                description: "UNESCO World Heritage Site known for its exquisite Kakatiya architecture.",
+                image: "https://gumlet.assettype.com/swarajya/2021-07/bae51cbe-b00f-4342-ba00-18df9634edca/ramappa_temple.jpg?w=1200&auto=format%2Ccompress&ogImage=true",
+                price: 2300
+            },
+            {
+                id: 8,
+                name: "Phalaknuma Palace",
+                district: "Hyderabad",
+                description: "Luxurious palace-turned-hotel showcasing Nizam's opulence.",
+                image: "https://cdn.youpic.com/large/475492_O0n7hgEktFlidnb7_439580.jpg",
+                price: 3500
+            },
+            {
+                id: 9,
+                name: "Ramaoji Film City",
+                district: "Hyderabad",
+                description: "Ramoji Film City is the worid's largest film studio complex offering movie sets,theme parks,live shows,and full-day entertainment.",
+                image: "https://tse1.mm.bing.net/th/id/OIP.26Jc4yXhIhaZIzML7HfLhAHaED?pid=Api&P=0&h=180",
+                price: 1500
+            }
+        ];
+
+        // Data for restaurants
+        const restaurants = [
+            {
+                id: 1,
+                name: "Spicy Venue",
+                location: "Hyderabad",
+                cuisine: "Hyderabadi, Indian",
+                priceRange: "100₹ - 1500₹",
+                image: "https://b.zmtcdn.com/data/pictures/1/91531/6bc4dd1fe104c238157e7ef4a1a59912.jpg"
+            },
+            {
+                id: 2,
+                name: "Telangana Spice Hub",
+                location: "Warangal",
+                cuisine: "Traditional Telangana",
+                priceRange: "150₹ - 559₹",
+                image: "https://tse2.mm.bing.net/th/id/OIP.h4fnlqwbTKjo7ut9D-1scQHaEe?pid=Api&P=0&h=180"
+            },
+            {
+                id: 3,
+                name: "Biryani Bowl",
+                location: "Hyderabad",
+                cuisine: "Mughlai, Hyderabadi",
+                priceRange: "250₹",
+                image: "https://b.zmtcdn.com/data/pictures/chains/6/19611286/dabb9bb7ba11ae6f6e90bd8fc7c92eea.jpg"
+            },
+            {
+                id: 4,
+                name: "Village Kitchen",
+                location: "Nalgonda",
+                cuisine: "Traditional Village Food",
+                priceRange: "300₹-750₹",
+                image: "https://imgmedia.lbb.in/media/2019/12/5e098fae2335a92f5b3536f3_1577684910704.jpg"
+            },
+            {
+                id: 5,
+                name: "Kaveri Restaurant",
+                location: "khammam",
+                cuisine: "south indian Food",
+                priceRange: "200₹-350₹",
+                image: "https://media-cdn.tripadvisor.com/media/photo-s/07/95/15/fb/hotel-kaveri.jpg"
+            },
+            {
+                id: 6,
+                name: "Hotel Gongura",
+                location: "Bhadradri Kothagudem",
+                cuisine: "Traditional Food",
+                priceRange: "150₹-450₹",
+                image: "https://www.crazymasalafood.com/wp-content/images/hotel-r-r-grand.png"
+            },
+            {
+                id: 7,
+                name: "Aranyam",
+                location: "karimnagar",
+                cuisine: "taste food",
+                priceRange: "250₹-500₹",
+                image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/31/07/9e/c1/ambiance-and-seating.jpg?w=1400&h=800&s=1"
+            },
+            {
+                id: 8,
+                name: "pista house",
+                location: "Hyderabad",
+                cuisine: "taste lovely food",
+                priceRange: "250₹-500₹",
+                image: "https://tse2.mm.bing.net/th/id/OIP.ZSAzxuPKVKmmhriBf28AwAAAAA?pid=Api&P=0&h=180"
+            },
+            {
+                id: 9,
+                name: "Barbeque nation",
+                location: "Hyderabad",
+                cuisine: "lovely food",
+                priceRange: "200₹-1200₹",
+                image: "https://tse2.mm.bing.net/th/id/OIP.ZLJERvRG7VRbqrB3Wbmh5QAAAA?pid=Api&P=0&h=180"
+            }
+        ];
+
+        // DOM Elements
+        const navLinks = document.getElementById('navLinks');
+        const hamburger = document.getElementById('hamburger');
+        const bookingForm = document.getElementById('bookingForm');
+        const participantsInput = document.getElementById('participants');
+        const priceInput = document.getElementById('price');
+        const totalPriceInput = document.getElementById('totalPrice');
+        const discountInfo = document.getElementById('discountInfo');
+        const discountAmount = document.getElementById('discountAmount');
+        const discountGender = document.getElementById('discountGender');
+        const genderInputs = document.querySelectorAll('input[name="gender"]');
+        const tourTypeSelect = document.getElementById('tourType');
+        const bookingModal = document.getElementById('bookingModal');
+        const closeModal = document.getElementById('closeModal');
+        const bookingSummary = document.getElementById('bookingSummary');
+        const confirmBooking = document.getElementById('confirmBooking');
+        const placesContainer = document.getElementById('placesContainer');
+        const restaurantsContainer = document.getElementById('restaurantsContainer');
+        const locationRequest = document.getElementById('locationRequest');
+        const allowLocationBtn = document.getElementById('allowLocation');
+        const dismissLocationBtn = document.getElementById('dismissLocation');
+        const womenBookingBtn = document.getElementById('womenBookingBtn');
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            setupNavigation();
+            loadTourismPlaces();
+            loadRestaurants();
+            setupBookingForm();
+            setupModal();
+            setupLocationRequest();
+            
+            setTimeout(() => {
+                locationRequest.style.display = 'block';
+            }, 3000);
+        });
+
+        function setupNavigation() {
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+            
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                });
+            });
+            
+            window.addEventListener('scroll', updateActiveNavLink);
+        }
+
+        function updateActiveNavLink() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        function loadTourismPlaces() {
+            placesContainer.innerHTML = '';
+            
+            tourismPlaces.forEach(place => {
+                const placeCard = document.createElement('div');
+                placeCard.className = 'card';
+                placeCard.innerHTML = `
+                    <img src="${place.image}" alt="${place.name}" class="card-img">
+                    <div class="card-content">
+                        <h3>${place.name}</h3>
+                        <p><strong>District:</strong> ${place.district}</p>
+                        <p>${place.description}</p>
+                        <p><strong>Price:</strong> ₹ ${place.price.toLocaleString()}</p>
+                        <button class="btn book-place-btn" data-id="${place.id}" style="width: 100%; margin-top: 1rem;">View Details & Book</button>
+                    </div>
+                `;
+                placesContainer.appendChild(placeCard);
+            });
+            
+            document.querySelectorAll('.book-place-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const placeId = parseInt(this.getAttribute('data-id'));
+                    const place = tourismPlaces.find(p => p.id === placeId);
+                    if (place) {
+                        tourTypeSelect.value = 'heritage';
+                        document.getElementById('destination').value = place.district.toLowerCase();
+                        updateBookingPrice();
+                        document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        }
+
+        function loadRestaurants() {
+            restaurantsContainer.innerHTML = '';
+            
+            restaurants.forEach(restaurant => {
+                const restaurantCard = document.createElement('div');
+                restaurantCard.className = 'card';
+                restaurantCard.innerHTML = `
+                    <img src="${restaurant.image}" alt="${restaurant.name}" class="card-img">
+                    <div class="card-content">
+                        <h3>${restaurant.name}</h3>
+                        <p><strong>Location:</strong> ${restaurant.location}</p>
+                        <p><strong>Cuisine:</strong> ${restaurant.cuisine}</p>
+                        <p><strong>Price Range:</strong> ${restaurant.priceRange}</p>
+                        <button class="btn" style="width: 100%; margin-top: 1rem;">View Restaurant</button>
+                    </div>
+                `;
+                restaurantsContainer.appendChild(restaurantCard);
+            });
+        }
+
+        function setupBookingForm() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('date').setAttribute('min', today);
+            
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('date').value = tomorrow.toISOString().split('T')[0];
+            
+            participantsInput.addEventListener('input', updateBookingPrice);
+            
+            genderInputs.forEach(input => {
+                input.addEventListener('change', updateBookingPrice);
+            });
+            
+            tourTypeSelect.addEventListener('change', updateBookingPrice);
+            
+            bookingForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                showBookingSummary();
+            });
+            
+            updateBookingPrice();
+            
+            womenBookingBtn.addEventListener('click', function() {
+                tourTypeSelect.value = 'women';
+                document.querySelector('input[name="gender"][value="female"]').checked = true;
+                updateBookingPrice();
+                document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+
+        function updateBookingPrice() {
+            const basePrice = 2500;
+            const participants = parseInt(participantsInput.value) || 1;
+            const gender = document.querySelector('input[name="gender"]:checked').value;
+            const tourType = tourTypeSelect.value;
+            
+            let price = basePrice;
+            if (tourType === 'adventure') price = 3000;
+            else if (tourType === 'temple') price = 2000;
+            else if (tourType === 'weekend') price = 3500;
+            else if (tourType === 'women') price = 2800;
+            
+            let discount = 0;
+            if (gender === 'female') {
+                discount = 30;
+            } else if (gender === 'male') {
+                discount = 20;
+            }
+            
+            const discountValue = (price * discount) / 100;
+            const discountedPrice = price - discountValue;
+            const total = discountedPrice * participants;
+            
+            priceInput.value = `₹ ${discountedPrice.toLocaleString()}`;
+            totalPriceInput.value = `₹ ${total.toLocaleString()}`;
+            
+            if (discount > 0) {
+                discountInfo.style.display = 'block';
+                discountAmount.textContent = `${discount}%`;
+                discountGender.textContent = gender;
+            } else {
+                discountInfo.style.display = 'none';
+            }
+        }
+
+        function showBookingSummary() {
+            const tourType = document.getElementById('tourType').options[document.getElementById('tourType').selectedIndex].text;
+            const destination = document.getElementById('destination').options[document.getElementById('destination').selectedIndex].text;
+            const date = document.getElementById('date').value;
+            const participants = document.getElementById('participants').value;
+            const gender = document.querySelector('input[name="gender"]:checked').value;
+            const totalPrice = document.getElementById('totalPrice').value;
+            
+            const summaryHTML = `
+                <h3>Booking Summary</h3>
+                <p><strong>Tour Type:</strong> ${tourType}</p>
+                <p><strong>Destination:</strong> ${destination}</p>
+                <p><strong>Travel Date:</strong> ${date}</p>
+                <p><strong>Participants:</strong> ${participants}</p>
+                <p><strong>Gender:</strong> ${gender.charAt(0).toUpperCase() + gender.slice(1)}</p>
+                <p><strong>Total Price:</strong> ${totalPrice}</p>
+                <p style="color: var(--secondary); margin-top: 1rem;">
+                    <i class="fas fa-info-circle"></i> 
+                    ${gender === 'female' ? '30%' : '20%'} discount applied for ${gender} travelers
+                </p>
+            `;
+            
+            bookingSummary.innerHTML = summaryHTML;
+            bookingModal.style.display = 'flex';
+        }
+
+        function setupModal() {
+            closeModal.addEventListener('click', () => {
+                bookingModal.style.display = 'none';
+            });
+            
+            confirmBooking.addEventListener('click', () => {
+                alert('Booking confirmed! Thank you for choosing Telangana Tourism.');
+                bookingModal.style.display = 'none';
+                bookingForm.reset();
+                updateBookingPrice();
+            });
+            
+            window.addEventListener('click', (e) => {
+                if (e.target === bookingModal) {
+                    bookingModal.style.display = 'none';
+                }
+            });
+        }
+
+        function setupLocationRequest() {
+            allowLocationBtn.addEventListener('click', () => {
+                alert('Location access granted! Showing personalized recommendations for Hyderabad district.');
+                locationRequest.style.display = 'none';
+                
+                setTimeout(() => {
+                    alert('Based on your location, we recommend visiting Charminar and Golconda Fort in Hyderabad!');
+                }, 500);
+            });
+            
+            dismissLocationBtn.addEventListener('click', () => {
+                locationRequest.style.display = 'none';
+            });
+        }
+    </script>
+
+    <script>
+        // Login/Register redirects
+        document.getElementById("loginBtn").addEventListener("click", function () {
+            window.location.href = "login.html";
+        });
+
+        document.getElementById("registerBtn").addEventListener("click", function () {
+            window.location.href = "register.html";
+        });
+    </script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+        import { 
+            getAuth, 
+            onAuthStateChanged, 
+            signOut 
+        } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDv7htXKOWnUnFRc8Q5rJmk0Korhbxbxko",
+            authDomain: "tourism-1a1bb.firebaseapp.com",
+            projectId: "tourism-1a1bb",
+            storageBucket: "tourism-1a1bb.firebasestorage.app",
+            messagingSenderId: "325485638624",
+            appId: "1:325485638624:web:271031a5e01a7d7cc97185"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        const loginBtn = document.getElementById("loginBtn");
+        const registerBtn = document.getElementById("registerBtn");
+        const logoutBtn = document.getElementById("logoutBtn");
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                loginBtn.style.display = "none";
+                registerBtn.style.display = "none";
+                logoutBtn.style.display = "inline-block";
+            } else {
+                loginBtn.style.display = "inline-block";
+                registerBtn.style.display = "inline-block";
+                logoutBtn.style.display = "none";
+            }
+        });
+
+        logoutBtn.addEventListener("click", () => {
+            signOut(auth)
+                .then(() => {
+                    alert("Logged out successfully");
+                    window.location.reload();
+                })
+                .catch((err) => {
+                    alert("Logout error: " + err.message);
+                });
+        });
+    </script>
+
+    <script>
+        // DSA Implementation
+        const placeHash = {
+            "charminar": "🏛️ Charminar - The Iconic Monument of Hyderabad (1591 AD)",
+            "golconda": "🏰 Golconda Fort - Historic Fort with Acoustic Architecture",
+            "ramappa": "🛕 Ramappa Temple - UNESCO World Heritage Site (Kakatiya Dynasty)",
+            "warangal": "🏯 Warangal Fort - Kakatiyan Architecture with Stone Gateways",
+            "bhadrachalam": "🙏 Bhadrachalam Temple - Sacred Lord Rama Temple",
+            "nagarjuna": "🌊 Nagarjuna Sagar Dam - World's Largest Masonry Dam",
+            "kuntala": "💧 Kuntala Waterfalls - Highest Waterfall in Telangana",
+            "phalaknuma": "👑 Phalaknuma Palace - Luxurious Nizam's Palace",
+            "ramoji": "🎬 Ramoji Film City - World's Largest Film Studio"
+        };
+
+        function quickSearch(place) {
+            document.getElementById('placeInput').value = place;
+            searchPlace();
+        }
+
+        function searchPlace() {
+            let input = document.getElementById("placeInput").value.toLowerCase().trim();
+            let result = document.getElementById("searchResult");
+            
+            if (input === "") {
+                result.innerHTML = '<p style="margin:0;color:#dc3545;"><i class="fas fa-exclamation-circle"></i> Please enter a place name</p>';
+                return;
+            }
+            
+            if (placeHash[input]) {
+                result.innerHTML = `
+                    <div style="background:#d4edda;color:#155724;padding:12px;border-radius:12px;">
+                        <i class="fas fa-check-circle"></i> 
+                        <strong>Found:</strong> ${placeHash[input]}
+                    </div>
+                `;
+            } else {
+                let suggestions = Object.keys(placeHash).filter(key => 
+                    key.includes(input) || placeHash[key].toLowerCase().includes(input)
+                );
+                
+                if (suggestions.length > 0) {
+                    result.innerHTML = `
+                        <div style="background:#fff3cd;color:#856404;padding:12px;border-radius:12px;">
+                            <i class="fas fa-lightbulb"></i> 
+                            <strong>Did you mean:</strong><br>
+                            <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+                                ${suggestions.map(s => 
+                                    `<span onclick="quickSearch('${s}')" style="cursor:pointer;background:#667eea;color:white;padding:5px 12px;border-radius:20px;font-size:12px;">${placeHash[s].split(' - ')[0]}</span>`
+                                ).join('')}
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    result.innerHTML = `
+                        <div style="background:#f8d7da;color:#721c24;padding:12px;border-radius:12px;">
+                            <i class="fas fa-times-circle"></i> 
+                            Place "${input}" not found in our database
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        // Stack Implementation
+        let historyStack = [];
+
+        function visitPlace(place) {
+            historyStack.push(place);
+            updateStackVisual();
+        }
+
+        function goBack() {
+            if (historyStack.length > 0) {
+                historyStack.pop();
+                updateStackVisual();
+            }
+        }
+
+        function clearStack() {
+            historyStack = [];
+            updateStackVisual();
+        }
+
+        function updateStackVisual() {
+            const container = document.getElementById('stackContainer');
+            const status = document.getElementById('stackStatus');
+            const goBackBtn = document.getElementById('goBackBtn');
+            
+            if (!container) return;
+            
+            if (historyStack.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align:center;padding:20px;">
+                        <i class="fas fa-box-open" style="font-size:40px;color:#dee2e6;"></i>
+                        <p style="color:#6c757d;margin-top:10px;">Stack is empty</p>
+                    </div>
+                `;
+                if (status) status.innerHTML = '📭 Stack is empty';
+                if (goBackBtn) {
+                    goBackBtn.style.opacity = '0.5';
+                    goBackBtn.disabled = true;
+                }
+            } else {
+                container.innerHTML = historyStack.map((place, index) => `
+                    <div class="stack-item" style="animation: slideUp 0.3s ease ${index * 0.1}s both;">
+                        ${index === historyStack.length - 1 ? '⬆️ ' : ''}${place}
+                        <span style="font-size:10px;margin-left:8px;opacity:0.8;">#${index + 1}</span>
+                    </div>
+                `).join('');
+                
+                if (status) status.innerHTML = `📚 Stack has ${historyStack.length} place(s). Top: ${historyStack[historyStack.length - 1]}`;
+                if (goBackBtn) {
+                    goBackBtn.style.opacity = '1';
+                    goBackBtn.disabled = false;
+                }
+            }
+        }
+
+        // Queue Implementation
+        let bookingQueue = [];
+
+        function addToQueue() {
+            let name = document.getElementById("customerName").value.trim();
+            if (name === "") {
+                alert("Please enter a customer name");
+                return;
+            }
+            bookingQueue.push(name);
+            updateQueueVisual();
+            document.getElementById("customerName").value = "";
+        }
+
+        function serveCustomer() {
+            if (bookingQueue.length > 0) {
+                let served = bookingQueue.shift();
+                showNotification(`✅ Now serving: ${served}`);
+                updateQueueVisual();
+            }
+        }
+
+        function clearQueue() {
+            bookingQueue = [];
+            updateQueueVisual();
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #28a745;
+                color: white;
+                padding: 15px 25px;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                z-index: 9999;
+                animation: slideIn 0.3s ease;
+            `;
+            notification.innerHTML = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        function updateQueueVisual() {
+            const container = document.getElementById('queueContainer');
+            const count = document.getElementById('queueCount');
+            const next = document.getElementById('nextCustomer');
+            const serveBtn = document.getElementById('serveBtn');
+            
+            if (!container) return;
+            
+            if (bookingQueue.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align:center;padding:20px;width:100%;">
+                        <i class="fas fa-users-slash" style="font-size:40px;color:#dee2e6;"></i>
+                        <p style="color:#6c757d;margin-top:10px;">Queue is empty</p>
+                    </div>
+                `;
+                if (count) count.innerText = '0';
+                if (next) next.innerText = 'None';
+                if (serveBtn) {
+                    serveBtn.style.opacity = '0.5';
+                    serveBtn.disabled = true;
+                }
+            } else {
+                container.innerHTML = bookingQueue.map((customer, index) => `
+                    <div class="queue-item" style="animation: slideIn 0.3s ease ${index * 0.1}s both;">
+                        ${index === 0 ? '🎯 ' : ''}${customer}
+                        <span style="font-size:10px;margin-left:8px;opacity:0.8;">#${index + 1}</span>
+                    </div>
+                `).join('');
+                
+                if (count) count.innerText = bookingQueue.length;
+                if (next) next.innerText = bookingQueue[0];
+                if (serveBtn) {
+                    serveBtn.style.opacity = '1';
+                    serveBtn.disabled = false;
+                }
+            }
+        }
+
+        // Initialize DSA on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateStackVisual();
+            updateQueueVisual();
+        });
+    </script>
+</body>
+</html>
